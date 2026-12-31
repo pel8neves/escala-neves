@@ -98,7 +98,8 @@ function telaInicial(ua, toques, instalado, entrou) {
   if (/Android/.test(ua)) return /; wv\)/.test(ua) ? 'chrome' : 'instalar';
   return '';
 }
-var ESCALA = 'https://script.google.com/macros/s/AKfycbwqAmFkrwi7m1RHI-hgRs866_RjRUlubFN5QY8h79JAr3mTGXRYOz_5-4xyGnVgrqkn/exec';
+var instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+var ESCALA = 'https://script.google.com/macros/s/AKfycbwqAmFkrwi7m1RHI-hgRs866_RjRUlubFN5QY8h79JAr3mTGXRYOz_5-4xyGnVgrqkn/exec' + (instalado ? '?app=1' : ''); // conta como instalado só quem abre pelo ícone
 var pedido = null, foiEntrar = false, $ = function (id) { return document.getElementById(id); };
 var popup = $('popup'), quadro = document.querySelector('iframe');
 // O Safari não repassa o login do Google para dentro do quadro; no iPhone a escala abre direto, fora dele.
@@ -112,7 +113,6 @@ function mostrar(tela) {
   else if (tela) popup.showModal();
 }
 function jaEntrou() { try { return !!localStorage.getItem('entrou'); } catch (e) { return false; } }
-var instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; mostrar('instalar'); });
 window.addEventListener('appinstalled', function () { mostrar('pronto'); });
