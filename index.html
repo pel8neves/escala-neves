@@ -144,10 +144,12 @@ $('login').onsubmit = function (ev) {
 };
 // O app avisa quando a chave não vale mais (a senha foi trocada).
 addEventListener('message', function (e) {
-  if (e.data === 'escala-neves:senha' && /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) {
-    guardar(''); pedirSenha('A senha mudou. Digite a senha nova.');
-  }
+  if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) return;
+  if (e.data === 'escala-neves:senha') { guardar(''); pedirSenha('A senha mudou. Digite a senha nova.'); }
+  if (e.data === 'escala-neves:sair' && confirm('Sair do app? Para entrar de novo, será preciso digitar a senha.')) { guardar(''); pedirSenha(); }
 });
+// Sair em uma janela fecha também as outras abertas no mesmo navegador.
+addEventListener('storage', function (e) { if (e.key === 'chave' && !e.newValue) { chave = ''; pedirSenha(); } });
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; if (popup.open && popup.dataset.tela === 'manual') abrirPopup('instalar'); });
 addEventListener('appinstalled', function () { if (primeiro) abrirPopup('pronto'); });
 popup.querySelectorAll('.fechar').forEach(function (b) { b.onclick = function () { popup.close(); }; });
