@@ -21,6 +21,7 @@
   dialog img { width: 76px; border-radius: 18px; }
   dialog h1 { margin: 8px 0; font-size: 22px; }
   dialog p { margin: 8px 0; }
+  dialog .aviso { padding: 10px 12px; border-radius: 12px; background: #fdf0e3; font-size: 15px; text-align: left; }
   dialog ol { margin: 10px 0; padding-left: 26px; text-align: left; }
   dialog li { margin: 8px 0; }
   dialog button, dialog a { display: block; box-sizing: border-box; width: 100%; margin-top: 12px; padding: 15px; border: 0; border-radius: 28px; background: #4a2508; color: #F5C49D; font: bold 18px Roboto, -apple-system, Arial, sans-serif; text-decoration: none; }
@@ -34,12 +35,14 @@
   <img src="icon-192.png" alt="">
   <section data-tela="instalar" hidden>
     <h1>Instale o app Escala NEVES</h1>
+    <p class="aviso">⚠️ <b>Antes de instalar:</b> o seu Gmail precisa estar autorizado pelo administrador do app. Sem isso, a escala não abre. Ainda não foi autorizado? Envie o seu Gmail ao administrador.</p>
     <p>Fica na tela inicial do celular, como qualquer aplicativo.</p>
     <button id="instalar">📲 Instalar o app</button>
     <button class="leve fechar">Agora não</button>
   </section>
   <section data-tela="manual" hidden>
     <h1>Instale pelo menu do navegador</h1>
+    <p class="aviso">⚠️ <b>Antes de instalar:</b> o seu Gmail precisa estar autorizado pelo administrador do app. Sem isso, a escala não abre. Ainda não foi autorizado? Envie o seu Gmail ao administrador.</p>
     <ol>
       <li>Toque nos <b>3 pontinhos ⋮</b> do navegador.</li>
       <li>Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li>
@@ -56,6 +59,7 @@
   </section>
   <section data-tela="iphone" hidden>
     <h1>Instale o app no iPhone</h1>
+    <p class="aviso">⚠️ <b>Antes de instalar:</b> o seu Gmail precisa estar autorizado pelo administrador do app. Sem isso, a escala não abre. Ainda não foi autorizado? Envie o seu Gmail ao administrador.</p>
     <ol>
       <li>Toque em <b>Compartilhar</b> (quadrado com seta para cima). Se não aparecer, toque antes em <b>•••</b>.</li>
       <li>Toque em <b>Adicionar à Tela de Início</b>.</li>
