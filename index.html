@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Escala NEVES">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -39,7 +41,7 @@
 </style>
 </head>
 <body>
-<!-- A escala vem do app do Google (Apps Script), que só entrega os dados com a senha certa. Esta página não guarda nenhum dado da escala. -->
+<!-- A tela da escala é o app.html; os dados vêm do servidor (Apps Script), que só os entrega com a senha certa. Nenhum dado fica neste site. -->
 <main id="entrada" hidden>
   <form id="login">
     <img src="icon-192.png" alt="">
@@ -111,7 +113,7 @@ var pedido = null, $ = function (id) { return document.getElementById(id); };
 var popup = $('popup'), quadro = document.querySelector('iframe');
 // Guarda a chave devolvida pelo servidor, nunca a senha. Trocar a senha no servidor invalida todas as chaves.
 var chave = ''; try { chave = localStorage.getItem('chave') || ''; } catch (e) {}
-function guardar(c) { chave = c; try { if (c) localStorage.setItem('chave', c); else localStorage.removeItem('chave'); } catch (e) {} }
+function guardar(c) { chave = c; try { if (c) localStorage.setItem('chave', c); else { localStorage.removeItem('chave'); localStorage.removeItem('dados'); } } catch (e) {} }
 function pedirSenha(aviso) {
   if (popup.open) popup.close();
   quadro.hidden = true; quadro.removeAttribute('src');
@@ -126,7 +128,7 @@ function abrirPopup(tela) {
 var primeiro = popupInicial(navigator.userAgent, navigator.maxTouchPoints, instalado);
 function abrirEscala() {
   $('entrada').hidden = true; quadro.hidden = false;
-  quadro.src = ESCALA + (instalado ? '?app=1' : '') + '#' + chave; // depois do # não vai para o servidor nem para registros
+  quadro.src = 'app.html';
   if (primeiro) abrirPopup(primeiro);
 }
 
@@ -142,12 +144,9 @@ $('login').onsubmit = function (ev) {
     .catch(function () { $('erro').textContent = 'Sem conexão. Tente de novo.'; })
     .then(function () { b.disabled = false; b.textContent = 'Entrar'; });
 };
-// O app avisa quando a chave não vale mais (a senha foi trocada).
-addEventListener('message', function (e) {
-  if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) return;
-  if (e.data === 'escala-neves:senha') { guardar(''); pedirSenha('A senha mudou. Digite a senha nova.'); }
-  if (e.data === 'escala-neves:sair' && confirm('Sair do app? Para entrar de novo, será preciso digitar a senha.')) { guardar(''); pedirSenha(); }
-});
+// Chamadas pelo app.html.
+function chaveVencida() { guardar(''); pedirSenha('A senha mudou. Digite a senha nova.'); }
+function sair() { if (confirm('Sair do app? Para entrar de novo, será preciso digitar a senha.')) { guardar(''); pedirSenha(); } }
 // Sair em uma janela fecha também as outras abertas no mesmo navegador.
 addEventListener('storage', function (e) { if (e.key === 'chave' && !e.newValue) { chave = ''; pedirSenha(); } });
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; if (popup.open && popup.dataset.tela === 'manual') abrirPopup('instalar'); });
