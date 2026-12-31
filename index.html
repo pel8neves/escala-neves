@@ -16,19 +16,105 @@
 <style>
   html, body { margin: 0; height: 100%; background: #f2f2f2; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  dialog { position: fixed; inset: auto 0 0; z-index: 9; box-sizing: border-box; width: 100%; max-width: 480px; max-height: 90%; overflow: auto; margin: 0 auto; border: 0; border-radius: 20px 20px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); background: #fff; color: #4a2508; font: 17px/1.45 Roboto, -apple-system, Arial, sans-serif; text-align: center; box-shadow: 0 -4px 24px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog img { width: 76px; border-radius: 18px; }
+  dialog h1 { margin: 8px 0; font-size: 22px; }
+  dialog p { margin: 8px 0; }
+  dialog ol { margin: 10px 0; padding-left: 26px; text-align: left; }
+  dialog li { margin: 8px 0; }
+  dialog button, dialog a { display: block; box-sizing: border-box; width: 100%; margin-top: 12px; padding: 15px; border: 0; border-radius: 28px; background: #4a2508; color: #F5C49D; font: bold 18px Roboto, -apple-system, Arial, sans-serif; text-decoration: none; }
+  dialog .leve { padding: 11px; background: none; color: #4a2508; font-size: 16px; }
 </style>
 </head>
 <body>
 <!-- A escala vem do app do Google (Apps Script), que exige login e e-mail liberado no painel. Esta página não guarda nenhum dado. -->
 <iframe src="https://script.google.com/macros/s/AKfycbwqAmFkrwi7m1RHI-hgRs866_RjRUlubFN5QY8h79JAr3mTGXRYOz_5-4xyGnVgrqkn/exec"
         title="Escala NEVES" allow="clipboard-write"></iframe>
-<!-- Botão que instala direto como app (sem a barra do Chrome). Só aparece no Android/Chrome quando ainda não está instalado. -->
-<button id="instalar" hidden style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;padding:14px 22px;border:0;border-radius:28px;background:#4a2508;color:#F5C49D;font:bold 16px Roboto,Arial,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35)">📲 Instalar o app</button>
+<dialog id="popup" aria-label="Instalar o aplicativo Escala NEVES">
+  <img src="icon-192.png" alt="">
+  <section data-tela="instalar" hidden>
+    <h1>Instale o app Escala NEVES</h1>
+    <p>Fica na tela inicial do celular, como qualquer aplicativo.</p>
+    <button id="instalar">📲 Instalar o app</button>
+    <button class="leve fechar">Agora não</button>
+  </section>
+  <section data-tela="manual" hidden>
+    <h1>Instale pelo menu do navegador</h1>
+    <ol>
+      <li>Toque nos <b>3 pontinhos ⋮</b> do navegador.</li>
+      <li>Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li>
+      <li>Confirme em <b>Instalar</b>.</li>
+    </ol>
+    <p>Já instalou? Abra pelo ícone <b>Escala NEVES</b>.</p>
+    <button class="fechar">Entendi</button>
+  </section>
+  <section data-tela="chrome" hidden>
+    <h1>Abra no Chrome para instalar</h1>
+    <p>Este link abriu dentro de outro aplicativo, que não permite instalar.</p>
+    <a href="intent://pel8neves.github.io/escala-neves/#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>
+    <button class="leve fechar">Agora não</button>
+  </section>
+  <section data-tela="iphone" hidden>
+    <h1>Instale o app no iPhone</h1>
+    <ol>
+      <li>Toque em <b>Compartilhar</b> (quadrado com seta para cima). Se não aparecer, toque antes em <b>•••</b>.</li>
+      <li>Toque em <b>Adicionar à Tela de Início</b>.</li>
+      <li>Toque em <b>Adicionar</b>.</li>
+    </ol>
+    <p>Não achou a opção? Abra este endereço no <b>Safari</b>.</p>
+    <button class="fechar">Entendi</button>
+  </section>
+  <section data-tela="pronto" hidden>
+    <h1>✅ App instalado</h1>
+    <p>Feche o navegador e abra pelo ícone <b>Escala NEVES</b> na tela do celular.</p>
+    <button class="fim">Entendi</button>
+  </section>
+  <section data-tela="entrar" hidden>
+    <h1>Primeiro acesso</h1>
+    <p>A escala não apareceu? Entre com a sua conta Google, toque em <b>Permitir</b> e volte para cá.</p>
+    <p><small>Se surgir "O Google não verificou este app": <b>Avançado</b> → <b>Acessar</b>. O app só lê a escala, não altera nada.</small></p>
+    <a id="entrar" target="_blank" rel="noopener">Entrar com o Google</a>
+    <button class="leve" id="entrou">A escala já apareceu</button>
+  </section>
+</dialog>
 <script>
-var pedido=null, b=document.getElementById('instalar');
-window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); pedido=e; b.hidden=false; });
-b.onclick=function(){ if(!pedido) return; pedido.prompt(); pedido.userChoice.then(function(){ pedido=null; b.hidden=true; }); };
-window.addEventListener('appinstalled',function(){ b.hidden=true; });
+// Decide o que mostrar ao abrir. Testado por teste-pagina-instalacao.js.
+function telaInicial(ua, toques, instalado, entrou) {
+  if (instalado) return entrou ? '' : 'entrar';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && toques > 1)) return 'iphone'; // iPad se apresenta como Mac
+  if (/Android/.test(ua)) return /; wv\)/.test(ua) ? 'chrome' : 'instalar';
+  return '';
+}
+var pedido = null, foiEntrar = false, $ = function (id) { return document.getElementById(id); };
+var popup = $('popup'), quadro = document.querySelector('iframe');
+function mostrar(tela) {
+  if (popup.open) popup.close();
+  popup.querySelectorAll('section').forEach(function (s) { s.hidden = s.dataset.tela !== tela; });
+  popup.setAttribute('aria-label', tela === 'entrar' ? 'Primeiro acesso' : 'Instalar o aplicativo Escala NEVES');
+  if (tela === 'entrar') popup.show(); // sem bloquear o fundo: a pessoa precisa ver se a escala apareceu
+  else if (tela) popup.showModal();
+}
+function jaEntrou() { try { return !!localStorage.getItem('entrou'); } catch (e) { return false; } }
+var instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; mostrar('instalar'); });
+window.addEventListener('appinstalled', function () { mostrar('pronto'); });
+// O navegador só abre a instalação depois de um toque da pessoa; por isso existe este botão.
+$('instalar').onclick = function () {
+  if (!pedido) return mostrar('manual');
+  var p = pedido; pedido = null; p.prompt();
+  p.userChoice.then(function (r) { if (r.outcome !== 'accepted') mostrar(''); });
+};
+popup.querySelectorAll('.fechar').forEach(function (b) { b.onclick = function () { mostrar(jaEntrou() ? '' : 'entrar'); }; });
+popup.querySelector('.fim').onclick = function () { mostrar(''); };
+$('entrar').href = quadro.src;
+$('entrar').onclick = function () { foiEntrar = true; };
+$('entrou').onclick = function () { try { localStorage.setItem('entrou', '1'); } catch (e) {} mostrar(''); };
+document.addEventListener('visibilitychange', function () {
+  if (foiEntrar && !document.hidden) { foiEntrar = false; quadro.src = quadro.src; } // voltou do login: recarrega a escala
+});
+mostrar(telaInicial(navigator.userAgent, navigator.maxTouchPoints, instalado, jaEntrou()));
 </script>
 </body>
 </html>
