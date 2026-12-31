@@ -17,32 +17,51 @@
   html, body { margin: 0; height: 100%; background: #f2f2f2; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
   dialog { position: fixed; inset: auto 0 0; z-index: 9; box-sizing: border-box; width: 100%; max-width: 480px; max-height: 90%; overflow: auto; margin: 0 auto; border: 0; border-radius: 20px 20px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); background: #fff; color: #4a2508; font: 17px/1.45 Roboto, -apple-system, Arial, sans-serif; text-align: center; box-shadow: 0 -4px 24px rgba(0,0,0,.3); }
-  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog::backdrop { background: rgba(0,0,0,.5); }
   dialog img { width: 76px; border-radius: 18px; }
   dialog h1 { margin: 8px 0; font-size: 22px; }
   dialog p { margin: 8px 0; }
-  dialog .aviso { padding: 10px 12px; border-radius: 12px; background: #fdf0e3; font-size: 15px; text-align: left; }
   dialog ol { margin: 10px 0; padding-left: 26px; text-align: left; }
   dialog li { margin: 8px 0; }
   dialog button, dialog a { display: block; box-sizing: border-box; width: 100%; margin-top: 12px; padding: 15px; border: 0; border-radius: 28px; background: #4a2508; color: #F5C49D; font: bold 18px Roboto, -apple-system, Arial, sans-serif; text-decoration: none; }
+  [hidden] { display: none !important; }
+  #entrada { box-sizing: border-box; min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px 20px; background: #F5C49D; color: #4a2508; font: 17px/1.45 Roboto, -apple-system, Arial, sans-serif; text-align: center; }
+  #entrada form { box-sizing: border-box; width: 100%; max-width: 380px; padding: 28px 22px; border-radius: 20px; background: #fff; box-shadow: 0 6px 24px rgba(74,37,8,.25); }
+  #entrada img { width: 92px; border-radius: 20px; }
+  #entrada h1 { margin: 10px 0 2px; font-size: 24px; }
+  #entrada p { margin: 0 0 18px; }
+  #entrada label { display: block; margin-bottom: 6px; font-weight: bold; text-align: left; }
+  #entrada input { box-sizing: border-box; width: 100%; padding: 14px 16px; border: 1.5px solid #8a4b14; border-radius: 14px; font-size: 18px; }
+  #entrada button { width: 100%; margin-top: 14px; padding: 15px; border: 0; border-radius: 28px; background: #4a2508; color: #F5C49D; font: bold 18px Roboto, -apple-system, Arial, sans-serif; }
+  #entrada button:disabled { opacity: .7; }
+  #entrada #erro { min-height: 1.45em; margin: 10px 0 0; color: #a3211c; font-weight: bold; }
   dialog .leve { padding: 11px; background: none; color: #4a2508; font-size: 16px; }
 </style>
 </head>
 <body>
-<!-- A escala vem do app do Google (Apps Script), que exige login e e-mail liberado no painel. Esta página não guarda nenhum dado. -->
-<iframe title="Escala NEVES" allow="clipboard-write"></iframe>
+<!-- A escala vem do app do Google (Apps Script), que só entrega os dados com a senha certa. Esta página não guarda nenhum dado da escala. -->
+<main id="entrada" hidden>
+  <form id="login">
+    <img src="icon-192.png" alt="">
+    <h1>Escala NEVES</h1>
+    <p>8º Pelotão – Ribeirão das Neves</p>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" autocapitalize="none" required aria-describedby="erro">
+    <button id="botaoEntrar">Entrar</button>
+    <p id="erro" role="alert"></p>
+  </form>
+</main>
+<iframe title="Escala NEVES" allow="clipboard-write" hidden></iframe>
 <dialog id="popup" aria-label="Instalar o aplicativo Escala NEVES">
   <img src="icon-192.png" alt="">
   <section data-tela="instalar" hidden>
     <h1>Instale o app Escala NEVES</h1>
-    <p class="aviso">⚠️ <b>Antes de instalar:</b> o seu Gmail precisa estar autorizado pelo administrador do app. Sem isso, a escala não abre. Ainda não foi autorizado? Envie o seu Gmail ao administrador.</p>
-    <p>Fica na tela inicial do celular, como qualquer aplicativo.</p>
+    <p>É rápido, e ele fica na tela inicial do celular, como qualquer aplicativo.</p>
     <button id="instalar">📲 Instalar o app</button>
     <button class="leve fechar">Agora não</button>
   </section>
   <section data-tela="manual" hidden>
     <h1>Instale pelo menu do navegador</h1>
-    <p class="aviso">⚠️ <b>Antes de instalar:</b> o seu Gmail precisa estar autorizado pelo administrador do app. Sem isso, a escala não abre. Ainda não foi autorizado? Envie o seu Gmail ao administrador.</p>
     <ol>
       <li>Toque nos <b>3 pontinhos ⋮</b> do navegador.</li>
       <li>Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li>
@@ -52,39 +71,26 @@
     <button class="fechar">Entendi</button>
   </section>
   <section data-tela="chrome" hidden>
-    <h1>Abra no Chrome para instalar</h1>
+    <h1>Para instalar, abra no Chrome</h1>
     <p>Este link abriu dentro de outro aplicativo, que não permite instalar.</p>
     <a href="intent://pel8neves.github.io/escala-neves/#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>
     <button class="leve fechar">Agora não</button>
   </section>
   <section data-tela="iphone" hidden>
-    <h1>Instale o app no iPhone</h1>
-    <p class="aviso">⚠️ <b>Antes de instalar:</b> o seu Gmail precisa estar autorizado pelo administrador do app. Sem isso, a escala não abre. Ainda não foi autorizado? Envie o seu Gmail ao administrador.</p>
+    <h1>Instale o app Escala NEVES</h1>
+    <p>Ele fica na tela inicial, como qualquer aplicativo.</p>
     <ol>
       <li>Toque em <b>Compartilhar</b> (quadrado com seta para cima). Se não aparecer, toque antes em <b>•••</b>.</li>
       <li>Toque em <b>Adicionar à Tela de Início</b>.</li>
-      <li>Toque em <b>Adicionar</b>.</li>
+      <li>Toque em <b>Adicionar</b> e abra pelo ícone <b>Escala NEVES</b>.</li>
     </ol>
-    <p>Não achou a opção? Abra este endereço no <b>Safari</b>.</p>
-    <button class="fechar">Entendi</button>
+    <p><small>O iPhone separa o app do navegador: na primeira vez, digite a senha de novo no app.</small></p>
+    <button class="leve fechar">Agora não</button>
   </section>
   <section data-tela="pronto" hidden>
     <h1>✅ App instalado</h1>
-    <p>Feche o navegador e abra pelo ícone <b>Escala NEVES</b> na tela do celular.</p>
-    <button class="fim">Entendi</button>
-  </section>
-  <section data-tela="abrir" hidden>
-    <h1>Escala NEVES</h1>
-    <p>Na primeira vez, entre com a sua conta Google e toque em <b>Permitir</b>.</p>
-    <p><small>Se surgir "O Google não verificou este app": <b>Avançado</b> → <b>Acessar</b>. O app só lê a escala, não altera nada.</small></p>
-    <a id="abrir">Abrir a escala</a>
-  </section>
-  <section data-tela="entrar" hidden>
-    <h1>Primeiro acesso</h1>
-    <p>A escala não apareceu? Entre com a sua conta Google, toque em <b>Permitir</b> e volte para cá.</p>
-    <p><small>Se surgir "O Google não verificou este app": <b>Avançado</b> → <b>Acessar</b>. O app só lê a escala, não altera nada.</small></p>
-    <a id="entrar" target="_blank" rel="noopener">Entrar com o Google</a>
-    <button class="leve" id="entrou">A escala já apareceu</button>
+    <p>Feche o navegador e abra pelo ícone <b>Escala NEVES</b> na tela inicial.</p>
+    <button class="fechar">Entendi</button>
   </section>
 </dialog>
 <script>
@@ -92,48 +98,65 @@
 function ehIphone(ua, toques) {
   return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && toques > 1); // iPad se apresenta como Mac
 }
-function telaInicial(ua, toques, instalado, entrou) {
-  if (ehIphone(ua, toques)) return instalado ? 'abrir' : 'iphone';
-  if (instalado) return entrou ? '' : 'entrar';
+// Pop-up de instalação: em toda entrada pelo navegador do celular; nunca no app instalado nem no computador.
+function popupInicial(ua, toques, instalado) {
+  if (instalado) return '';
+  if (ehIphone(ua, toques)) return 'iphone';
   if (/Android/.test(ua)) return /; wv\)/.test(ua) ? 'chrome' : 'instalar';
   return '';
 }
+var ESCALA = 'https://script.google.com/macros/s/AKfycbwqAmFkrwi7m1RHI-hgRs866_RjRUlubFN5QY8h79JAr3mTGXRYOz_5-4xyGnVgrqkn/exec';
 var instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-var ESCALA = 'https://script.google.com/macros/s/AKfycbwqAmFkrwi7m1RHI-hgRs866_RjRUlubFN5QY8h79JAr3mTGXRYOz_5-4xyGnVgrqkn/exec' + (instalado ? '?app=1' : ''); // conta como instalado só quem abre pelo ícone
-var pedido = null, foiEntrar = false, $ = function (id) { return document.getElementById(id); };
+var pedido = null, $ = function (id) { return document.getElementById(id); };
 var popup = $('popup'), quadro = document.querySelector('iframe');
-// O Safari não repassa o login do Google para dentro do quadro; no iPhone a escala abre direto, fora dele.
-var iphone = ehIphone(navigator.userAgent, navigator.maxTouchPoints);
-if (iphone) quadro.remove(); else quadro.src = ESCALA;
-function mostrar(tela) {
+// Guarda a chave devolvida pelo servidor, nunca a senha. Trocar a senha no servidor invalida todas as chaves.
+var chave = ''; try { chave = localStorage.getItem('chave') || ''; } catch (e) {}
+function guardar(c) { chave = c; try { if (c) localStorage.setItem('chave', c); else localStorage.removeItem('chave'); } catch (e) {} }
+function pedirSenha(aviso) {
+  if (popup.open) popup.close();
+  quadro.hidden = true; quadro.removeAttribute('src');
+  $('entrada').hidden = false; $('erro').textContent = aviso || ''; $('senha').focus();
+}
+function abrirPopup(tela) {
   if (popup.open) popup.close();
   popup.querySelectorAll('section').forEach(function (s) { s.hidden = s.dataset.tela !== tela; });
-  popup.setAttribute('aria-label', tela === 'entrar' ? 'Primeiro acesso' : 'Instalar o aplicativo Escala NEVES');
-  if (tela === 'entrar') popup.show(); // sem bloquear o fundo: a pessoa precisa ver se a escala apareceu
-  else if (tela) popup.showModal();
+  popup.dataset.tela = tela;
+  popup.showModal();
 }
-function jaEntrou() { try { return !!localStorage.getItem('entrou'); } catch (e) { return false; } }
+var primeiro = popupInicial(navigator.userAgent, navigator.maxTouchPoints, instalado);
+function abrirEscala() {
+  $('entrada').hidden = true; quadro.hidden = false;
+  quadro.src = ESCALA + (instalado ? '?app=1' : '') + '#' + chave; // depois do # não vai para o servidor nem para registros
+  if (primeiro) abrirPopup(primeiro);
+}
 
-window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; mostrar('instalar'); });
-window.addEventListener('appinstalled', function () { mostrar('pronto'); });
+$('login').onsubmit = function (ev) {
+  ev.preventDefault();
+  var b = $('botaoEntrar'); b.disabled = true; b.textContent = 'Conferindo…'; $('erro').textContent = '';
+  fetch(ESCALA, { method: 'POST', body: JSON.stringify({ senha: $('senha').value }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.chave) { $('erro').textContent = r.erro || 'Senha incorreta.'; $('senha').select(); return; }
+      $('senha').value = ''; guardar(r.chave); abrirEscala();
+    })
+    .catch(function () { $('erro').textContent = 'Sem conexão. Tente de novo.'; })
+    .then(function () { b.disabled = false; b.textContent = 'Entrar'; });
+};
+// O app avisa quando a chave não vale mais (a senha foi trocada).
+addEventListener('message', function (e) {
+  if (e.data === 'escala-neves:senha' && /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) {
+    guardar(''); pedirSenha('A senha mudou. Digite a senha nova.');
+  }
+});
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; if (popup.open && popup.dataset.tela === 'manual') abrirPopup('instalar'); });
+addEventListener('appinstalled', function () { if (primeiro) abrirPopup('pronto'); });
+popup.querySelectorAll('.fechar').forEach(function (b) { b.onclick = function () { popup.close(); }; });
 // O navegador só abre a instalação depois de um toque da pessoa; por isso existe este botão.
 $('instalar').onclick = function () {
-  if (!pedido) return mostrar('manual');
+  if (!pedido) return abrirPopup('manual');
   var p = pedido; pedido = null; p.prompt();
-  p.userChoice.then(function (r) { if (r.outcome !== 'accepted') mostrar(''); });
 };
-popup.querySelectorAll('.fechar').forEach(function (b) { b.onclick = function () { mostrar(iphone ? 'abrir' : jaEntrou() ? '' : 'entrar'); }; });
-popup.querySelector('.fim').onclick = function () { mostrar(''); };
-$('entrar').href = $('abrir').href = ESCALA;
-$('entrar').onclick = function () { foiEntrar = true; };
-function marcarEntrou() { try { localStorage.setItem('entrou', '1'); } catch (e) {} }
-$('entrou').onclick = function () { marcarEntrou(); mostrar(''); };
-$('abrir').onclick = marcarEntrou;
-document.addEventListener('visibilitychange', function () {
-  if (foiEntrar && !document.hidden) { foiEntrar = false; quadro.src = ESCALA; } // voltou do login: recarrega a escala
-});
-mostrar(telaInicial(navigator.userAgent, navigator.maxTouchPoints, instalado, jaEntrou()));
-if (iphone && instalado && jaEntrou()) location.href = ESCALA; // da 2ª vez em diante abre sozinho; o botão fica de reserva
+if (chave) abrirEscala(); else pedirSenha();
 </script>
 </body>
 </html>
